@@ -45,3 +45,38 @@ plt.legend(loc="lower right")
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
+
+
+# ----------------------CONFUSION MATRIX
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+
+# -------------------------------------------
+# Confusion matrix values (from your image)
+# -------------------------------------------
+# Actual = rows, Predicted = columns
+cm = np.array([
+    [456, 24],   # Actual Contaminated
+    [32, 448]    # Actual Clean
+])
+
+# Labels
+labels = ["Contaminated", "Clean"]
+
+# -------------------------------------------
+# Plot heatmap
+# -------------------------------------------
+plt.figure(figsize=(6, 5))
+ax = sns.heatmap(
+    cm, annot=True, fmt="d", cmap="Blues",
+    xticklabels=labels, yticklabels=labels,
+    cbar=True, square=True
+)
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.show()
